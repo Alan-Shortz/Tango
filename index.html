@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tango AI × Google Cloud - Hospitality Intelligence Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #f1f5f9;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #60a5fa;
+        }
+
+        .logo i {
+            color: #3b82f6;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #60a5fa;
+        }
+
+        .cta-button {
+            background: linear-gradient(90deg, #3b82f6, #60a5fa);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #canvas-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(90deg, #60a5fa, #38bdf8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(30, 58, 138, 0.3);
+            border: 1px solid rgba(96, 165, 250, 0.3);
+            padding: 8px 16px;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+        }
+
+        .badge i {
+            color: #34d399;
+        }
+
+        /* Sections */
+        .section {
+            padding: 6rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #f8fafc;
+        }
+
+        .highlight {
+            color: #60a5fa;
+        }
+
+        /* Google Cloud Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid rgba(96, 165, 250, 0.2);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: #60a5fa;
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: #3b82f6;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #f1f5f9;
+        }
+
+        /* Architecture Diagram */
+        .architecture {
+            background: rgba(15, 23, 42, 0.8);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-top: 3rem;
+        }
+
+        .node {
+            background: rgba(30, 58, 138, 0.3);
+            border: 2px solid #3b82f6;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1rem;
+            display: inline-block;
+            text-align: center;
+            min-width: 200px;
+        }
+
+        /* Benefits */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .benefit-card {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .benefit-icon {
+            font-size: 2.5rem;
+            color: #34d399;
+            margin-bottom: 1rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 6rem 0;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(15, 23, 42, 0.95);
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #60a5fa;
+        }
+
+        .contact-info {
+            margin-top: 2rem;
+            color: #94a3b8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                TANGO AI
+            </div>
+            <div class="nav-links">
+                <a href="#overview">Overview</a>
+                <a href="#architecture">Architecture</a>
+                <a href="#services">Google Cloud Services</a>
+                <a href="#benefits">Benefits</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <button class="cta-button" onclick="scrollToContact()">
+                <i class="fas fa-cloud-upload-alt"></i> Request Demo
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section with 3D Canvas -->
+    <section class="hero">
+        <div id="canvas-container"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="badge">
+                    <i class="fab fa-google"></i>
+                    Google Cloud Build Partner
+                </div>
+                <h1>Intelligent Hospitality Operations Powered by Google Cloud</h1>
+                <p>Tango transforms multi-location restaurant management with AI-driven insights, automated workflows, and real-time decision-making—all built on Google Cloud's scalable infrastructure.</p>
+                <button class="cta-button" onclick="scrollToArchitecture()">
+                    Explore Integration <i class="fas fa-arrow-down"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Overview Section -->
+    <section id="overview" class="section">
+        <div class="container">
+            <h2 class="section-title">Platform <span class="highlight">Overview</span></h2>
+            <div class="architecture">
+                <p>Tango's AI-powered hospitality platform leverages Google Cloud to deliver:</p>
+                <div style="margin: 2rem 0; display: flex; flex-wrap: wrap; justify-content: center;">
+                    <div class="node">Real-time Analytics</div>
+                    <div class="node">AI/ML Predictions</div>
+                    <div class="node">Automated Workflows</div>
+                    <div class="node">Multi-system Integration</div>
+                </div>
+                <p>Our solution processes billions of data points daily from POS systems, inventory databases, and customer interactions, transforming them into actionable intelligence for restaurant operators.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Google Cloud Services Section -->
+    <section id="services" class="section">
+        <div class="container">
+            <h2 class="section-title">Google Cloud <span class="highlight">Integration</span></h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>BigQuery Analytics</h3>
+                    <p>Real-time data warehousing and analytics for sales, labor, and inventory optimization across all restaurant locations.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Vertex AI</h3>
+                    <p>Advanced machine learning models for demand forecasting, dynamic pricing, and operational anomaly detection.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-cubes"></i>
+                    </div>
+                    <h3>GKE & Cloud Run</h3>
+                    <p>Containerized microservices architecture ensuring high availability and seamless scalability during peak hours.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <h3>Cloud Pub/Sub</h3>
+                    <p>Real-time event streaming for instant POS integration and third-party system synchronization.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Security & IAM</h3>
+                    <p>Enterprise-grade security with Cloud IAM, Security Command Center, and confidential computing.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h3>Cloud SQL & Storage</h3>
+                    <p>Managed databases for transactional data and scalable storage for logs, models, and artifacts.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture Section -->
+    <section id="architecture" class="section">
+        <div class="container">
+            <h2 class="section-title">Solution <span class="highlight">Architecture</span></h2>
+            <div class="architecture">
+                <div style="text-align: center; margin: 2rem 0;">
+                    <div style="display: inline-block; padding: 1rem 2rem; background: #1e3a8a; border-radius: 10px; margin: 0.5rem;">
+                        <i class="fas fa-store"></i> Restaurant POS Systems
+                    </div>
+                    <div style="margin: 1rem; font-size: 1.5rem;">↓</div>
+                    <div style="display: inline-block; padding: 1rem 2rem; background: #1e40af; border-radius: 10px; margin: 0.5rem;">
+                        <i class="fas fa-stream"></i> Cloud Pub/Sub (Data Ingestion)
+                    </div>
+                    <div style="margin: 1rem; font-size: 1.5rem;">↓</div>
+                    <div style="display: inline-block; padding: 1rem 2rem; background: #3b82f6; border-radius: 10px; margin: 0.5rem;">
+                        <i class="fas fa-project-diagram"></i> BigQuery + Vertex AI
+                    </div>
+                    <div style="margin: 1rem; font-size: 1.5rem;">↓</div>
+                    <div style="display: inline-block; padding: 1rem 2rem; background: #60a5fa; border-radius: 10px; margin: 0.5rem;">
+                        <i class="fas fa-robot"></i> Tango AI Insights & Actions
+                    </div>
+                    <div style="margin: 1rem; font-size: 1.5rem;">↓</div>
+                    <div style="display: inline-block; padding: 1rem 2rem; background: #34d399; border-radius: 10px; margin: 0.5rem;">
+                        <i class="fas fa-chart-line"></i> Operational Dashboards
+                    </div>
+                </div>
+                <p style="text-align: center; margin-top: 2rem;">This architecture enables real-time processing, predictive analytics, and automated decision-making for hospitality operations.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="section">
+        <div class="container">
+            <h2 class="section-title">Business <span class="highlight">Benefits</span></h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>20%+ Profit Increase</h3>
+                    <p>AI-optimized pricing, labor, and inventory management</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Real-time Decisions</h3>
+                    <p>Actionable insights delivered within seconds</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-expand"></i>
+                    </div>
+                    <h3>Seamless Scalability</h3>
+                    <p>Grow from 1 to 1000+ locations without re-architecture</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Enterprise Security</h3>
+                    <p>Bank-level data protection and compliance</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Transform Your Hospitality Operations?</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem; color: #cbd5e1;">
+                Join leading restaurant groups using Tango AI on Google Cloud
+            </p>
+            <button class="cta-button" onclick="scrollToContact()" style="padding: 1rem 2.5rem; font-size: 1.1rem;">
+                <i class="fas fa-calendar-check"></i> Schedule a Technical Demo
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="logo" style="justify-content: center; margin-bottom: 1rem;">
+                <i class="fas fa-robot"></i>
+                TANGO AI
+            </div>
+            <p>Intelligent Hospitality Operations Platform</p>
+            <div class="footer-links">
+                <a href="https://tangohq.tech" target="_blank"><i class="fas fa-globe"></i> tangohq.tech</a>
+                <a href="mailto:alan@tangohq.tech"><i class="fas fa-envelope"></i> alan@tangohq.tech</a>
+                <a><i class="fas fa-map-marker-alt"></i> Toronto, Canada</a>
+            </div>
+            <div class="contact-info">
+                <p>Google Cloud Build Partner | Solution Qualified</p>
+                <p style="margin-top: 1rem; font-size: 0.9rem; color: #64748b;">
+                    © 2024 Tango AI. All rights reserved. Built with Three.js & Google Cloud.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        // 3D Scene Setup
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0x60a5fa, 0.6);
+        scene.add(ambientLight);
+        
+        const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+        directionalLight.position.set(5, 5, 5);
+        scene.add(directionalLight);
+
+        // Floating Geometric Objects
+        const objects = [];
+        const geometryTypes = [
+            new THREE.IcosahedronGeometry(1, 0),
+            new THREE.TorusKnotGeometry(0.8, 0.3, 100, 16),
+            new THREE.OctahedronGeometry(1, 0),
+            new THREE.DodecahedronGeometry(1, 0)
+        ];
+
+        for (let i = 0; i < 15; i++) {
+            const geometry = geometryTypes[Math.floor(Math.random() * geometryTypes.length)];
+            const material = new THREE.MeshStandardMaterial({
+                color: new THREE.Color(Math.random() * 0x3b82f6 + 0x60a5fa),
+                metalness: 0.7,
+                roughness: 0.2,
+                transparent: true,
+                opacity: 0.6
+            });
+            
+            const mesh = new THREE.Mesh(geometry, material);
+            mesh.position.set(
+                (Math.random() - 0.5) * 20,
+                (Math.random() - 0.5) * 20,
+                (Math.random() - 0.5) * 20
+            );
+            mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, 0);
+            mesh.userData = {
+                speed: Math.random() * 0.02 + 0.01,
+                rotation: new THREE.Vector3(
+                    Math.random() * 0.02,
+                    Math.random() * 0.02,
+                    Math.random() * 0.02
+                )
+            };
+            objects.push(mesh);
+            scene.add(mesh);
+        }
+
+        // Connection Lines
+        const lineMaterial = new THREE.LineBasicMaterial({ color: 0x3b82f6, transparent: true, opacity: 0.3 });
+        let lines = [];
+
+        function createConnections() {
+            // Remove old lines
+            lines.forEach(line => scene.remove(line));
+            lines = [];
+
+            for (let i = 0; i < objects.length; i++) {
+                for (let j = i + 1; j < objects.length; j++) {
+                    const distance = objects[i].position.distanceTo(objects[j].position);
+                    if (distance < 10) {
+                        const points = [objects[i].position, objects[j].position];
+                        const geometry = new THREE.BufferGeometry().setFromPoints(points);
+                        const line = new THREE.Line(geometry, lineMaterial);
+                        scene.add(line);
+                        lines.push(line);
+                    }
+                }
+            }
+        }
+
+        camera.position.z = 15;
+
+        // Animation
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            objects.forEach(obj => {
+                obj.rotation.x += obj.userData.rotation.x;
+                obj.rotation.y += obj.userData.rotation.y;
+                obj.rotation.z += obj.userData.rotation.z;
+                
+                // Floating motion
+                obj.position.y += Math.sin(Date.now() * 0.001 + obj.position.x) * 0.01;
+            });
+
+            createConnections();
+            renderer.render(scene, camera);
+        }
+
+        // Handle Window Resize
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Navigation Functions
+        function scrollToArchitecture() {
+            document.getElementById('architecture').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToContact() {
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Initialize
+        animate();
+    </script>
+</body>
+</html>
